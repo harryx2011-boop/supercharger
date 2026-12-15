@@ -1,0 +1,55 @@
+# Type checks, lint, build and unit tests on every push and pull request.
+# Rust tests are not run here: GitHub-hosted Windows runners are elevated, and the
+# test suite must run from an unelevated shell. Run `cargo test --workspace` locally.
+name: ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  app:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        working-directory: app
+        run: npx tsc --noEmit
+
+      - name: Unit tests
+        working-directory: app
+        run: npm test
+
+      - name: Build UI
+        working-directory: app
+        run: npm run build
+
+  rust:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Compile tests
+        run: cargo test --workspace --no-run

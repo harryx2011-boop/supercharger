@@ -1,0 +1,53 @@
+# Builds the Windows installer when a version tag (v1.2.3) is pushed and uploads it
+# to a draft release of this repository. A fork gets its own releases.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Check the tag matches the version
+        shell: bash
+        run: |
+          v="$(node -p "require('./app/package.json').version")"
+          cargo_v="$(node -e "const s=require('fs').readFileSync('Cargo.toml','utf8');process.stdout.write(s.match(/^version = \"([^\"]+)\"/m)[1])")"
+          tauri_v="$(node -p "require('./app/src-tauri/tauri.conf.json').version")"
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME does not match app/package.json version $v"; exit 1; }
+          [ "$cargo_v" = "$v" ] || { echo "Cargo.toml version $cargo_v does not match $v"; exit 1; }
+          [ "$tauri_v" = "$v" ] || { echo "tauri.conf.json version $tauri_v does not match $v"; exit 1; }
+
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the installer
+        working-directory: app
+        run: npm run tauri build
+
+      - name: Upload to a draft release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          node -e "const s=require('fs').readFileSync('CHANGELOG.md','utf8');const m=s.split(/^## /m).find(x=>x.startsWith('$v'));process.stdout.write(m?m.split('\n').slice(1).join('\n').trim():'Supercharger $v')" > notes.md
+          gh release create "$GITHUB_REF_NAME" --draft --title "Supercharger $v" --notes-file notes.md \
+            "target/release/bundle/nsis/Supercharger_${v}_x64-setup.exe"

@@ -1,0 +1,52 @@
+[package]
+name = "supercharge-app"
+version = "1.0.0"
+description = "Supercharger desktop app"
+authors = ["Harry"]
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/harryx2011-boop/supercharger"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "supercharge_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+# Plan 2026-11-09-v0.3: toasts (CARE), one running copy (tray + AI vault), HTTP for the AI and the
+# driver check, PKCE for subscription sign-in.
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+reqwest = { version = "0.13", features = ["json", "stream"] }
+futures-util = "0.3"
+sha2 = "0.10"
+base64 = "0.22"
+getrandom = "0.3"
+# AI (plan 2026-11-09-v0.3): the sign-in listener, single-flight refresh, approval waits. Already
+# in the tree through tauri and reqwest.
+tokio = { version = "1", features = ["sync", "time", "net", "io-util"] }
+winreg = "0.56"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+supercharge-core = { path = "../../crates/core" }
+supercharge-cli = { path = "../../crates/cli" }
+supercharge-tweaks = { path = "../../crates/tweaks" }
+sysinfo = { version = "0.37", default-features = false, features = ["system", "disk", "network"] }
+libloading = "0.8"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Performance", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_Com", "Win32_System_Services", "Win32_Security_Cryptography"] }
+# Storage tab (agent ST): parallel folder walk and duplicate hashing.
+rayon = "1"
+blake3 = "1"
+
+
+# Plan 2026-11-09-v0.3 (CARE): WinRT toasts with SuppressPopup and click handling; the local UTC offset.
+windows = { version = "0.62", features = ["Foundation_Collections", "Data_Xml_Dom", "UI_Notifications", "Win32_System_Time"] }
