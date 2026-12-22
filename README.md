@@ -2,15 +2,16 @@
 
 Supercharger is a free, open-source tune-up app for Windows. It shows how your PC is doing, finds what slows it down, and applies changes that you can undo. A desktop app (Tauri 2, React 19) reads live data and shows the changes. An elevated Rust service does the work that needs admin rights. A command-line tool and an MCP server let coding agents use the same tools within the levels you set.
 
-Version 1.0.0. Windows 11 is the official target. Windows 10 works for most features.
+Version 1.0.1. Windows 11 is the official target. Windows 10 works for most features.
 
 ## What it does
 
 - **Dashboard**: CPU, memory, disk and GPU at a glance, plus history from real local data.
-- **Optimize**: 209 tweaks and 19 Windows settings. Each row shows the exact change and a risk level. High-risk tweaks sit behind an Expert switch. One Apply bar queues the changes, makes a restore point, and keeps an undo record.
+- **Tweaks**: 209 tweaks as cards, with the exact steps in words. High-risk tweaks sit behind an Expert switch. Changes queue up, then one review applies them with a restore point and an undo record.
+- **Customize**: 19 live Windows settings.
 - **Memory**: memory cleaner and Surge mode (max performance).
 - **Storage**: clears junk, finds the biggest folders and duplicate files, and moves folders to another drive with a link back.
-- **Apps**: startup apps, services, scheduled tasks, and a Store app remover.
+- **Task manager**: running apps, startup apps, services, scheduled tasks, and a Store app remover.
 - **GPU**: NVIDIA clock and power control, stress test and auto-tune. The other tools do not need an NVIDIA GPU.
 - **Diagnose**: finds slow boots, stutter, heat and memory leaks.
 - **Safety**: restore points, the undo history and Undo all.
@@ -26,7 +27,7 @@ Version 1.0.0. Windows 11 is the official target. Windows 10 works for most feat
 
 ## Install
 
-Download `Supercharger_1.0.0_x64-setup.exe` from [Releases](../../releases) and run it. The installer needs admin rights, installs to `C:\Program Files\Supercharger`, and registers the Supercharger service.
+Download `Supercharger_1.0.1_x64-setup.exe` from [Releases](../../releases) and run it. The installer needs admin rights, installs to `C:\Program Files\Supercharger`, and registers the Supercharger service.
 
 The installer is not code-signed, so Windows SmartScreen may warn the first time. Choose **More info**, then **Run anyway**.
 

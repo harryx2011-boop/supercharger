@@ -34,7 +34,7 @@ Supercharger has two sides: an unelevated app that the user sees, and an elevate
 
 | Part | Path | Role |
 | --- | --- | --- |
-| Desktop app UI | `app/src/` | React 19, TypeScript, Vite, Tailwind 4 and shadcn with Radix. Nine places: Dashboard, Optimize, Memory, Storage, Apps, GPU, Diagnose, Safety, AI. |
+| Desktop app UI | `app/src/` | React 19, TypeScript, Vite, Tailwind 4 and shadcn with Radix. One tab per area; the screens are in `app/src/features/`. |
 | App Rust side | `app/src-tauri/` | Tauri 2 commands, window, tray, toasts, AI, undo/restore glue, sample data fallback. |
 | Core | `crates/core/` | Shared rules: tweak, cleaner, sensor and profile registries, memory rules, and the tool list (`TOOLS`). |
 | Tweaks | `crates/tweaks/` | The catalog (`catalog/*.json`), detect, apply and revert, the undo log, restore points and Windows helpers. |
@@ -49,7 +49,7 @@ Supercharger has two sides: an unelevated app that the user sees, and an elevate
 - **Approvals.** Tool calls are grouped by level (Look, Tune, Clean, Expert). Expert calls need a High-integrity approver, and the app shows the call and its arguments before it asks for Allow.
 - **Result files.** Elevated tools write their report through a result file that is checked against links and junctions. A change is never reported as done without its result.
 - **Webview.** The app webview has a strict Content-Security-Policy (`app/src-tauri/tauri.conf.json`).
-- **AI credentials.** API keys and sign-in sessions are stored locally in the app data folder, encrypted with Windows DPAPI. Claude subscription sign-in is marked unofficial; the API key path is the default.
+- **AI credentials.** API keys and sign-in sessions are stored locally in the app data folder, encrypted with Windows DPAPI. Claude subscription sign-in is marked unofficial; an API key always works.
 
 ## Tweak catalog and undo
 

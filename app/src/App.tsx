@@ -2,7 +2,7 @@
 import { IconContext } from "@phosphor-icons/react"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { ApprovalHost } from "@/features/ai/ApprovalHost"
-import { Shell } from "./shell/Shell"
+import { Shell } from "./app/Shell"
 
 export default function App() {
   return (

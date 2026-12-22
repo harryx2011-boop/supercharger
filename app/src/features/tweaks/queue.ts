@@ -9,7 +9,6 @@ export type Tweak = {
   category: Category | string
   what: string
   evidence: "proven" | "unproven"
-  risk?: "low" | "medium" | "high"
   source: string
   costs: string[]
   expert: boolean

@@ -1,14 +1,15 @@
 // Agent approval dialog (plan 2026-11-09-v0.3, threat model R12), mounted once in App.tsx. An
-// agent (or the built-in AI's Expert tool) asked to change something; Harry reads what the tool
+// agent (or the built-in AI's Expert tool) asked to change something; the user reads what the tool
 // does and the exact arguments, shown as quoted data, and answers. Allowing an Expert change asks
 // Windows to confirm. A new request is not clickable at once (approvals.ts), so a double-click
-// cannot allow one Harry never read; requests already waiting when the window opens are read too.
+// cannot allow one the user never read; requests already waiting when the window opens are read too.
 import { useEffect, useState } from "react"
 import { listen } from "@tauri-apps/api/event"
+import { ShieldCheck } from "@phosphor-icons/react"
+import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
+import { Button } from "@/components/ui/button"
 import { call, inBrowser } from "@/lib/api/call"
 import { failText } from "@/lib/api/reply"
-import { DialogFrame } from "@/places/safety/Confirm"
-import { Button } from "@/ui/Button"
 import { AGENT_NAMES, type Approval, type Ok } from "./api"
 import { ARM_MS, armed, dropById, enqueue } from "./approvals"
 
@@ -64,41 +65,36 @@ export function ApprovalHost() {
   const who = a ? (AGENT_NAMES[a.agent] ?? "An agent") : ""
 
   return (
-    <DialogFrame
-      key={a?.id}
-      open={!!a}
-      title="Allow This Change?"
-      description={
-        a && (
-          <>
-            {who} wants to run <span className="font-mono text-12 text-foreground">{a.tool}</span>. {a.description}
-          </>
-        )
-      }
-      footer={
-        <>
-          <Button disabled={busy || !ready} onClick={() => answer(false)}>
-            Deny
-          </Button>
-          <Button variant="action" disabled={busy || !ready} onClick={() => answer(true)}>
-            {busy ? "Waiting for permission…" : "Allow"}
-          </Button>
-        </>
-      }
-    >
+    <AlertDialog open={!!a}>
       {a && (
-        <div className="flex flex-col gap-2 text-14">
-          <p className="text-muted-foreground">With these settings, exactly as {who} sent them:</p>
-          <pre className="scroll-thin max-h-56 overflow-auto rounded-sm border border-border bg-card p-3 font-mono text-12 leading-relaxed whitespace-pre-wrap break-all">{pretty(a.argsJson)}</pre>
-          {a.expert && <p className="text-muted-foreground">An Expert change: Windows asks you to confirm after you allow it.</p>}
-          {queue.length > 1 && <p className="text-muted-foreground">{queue.length - 1} more waiting after this one.</p>}
-          {msg && (
-            <p role="alert" className="text-destructive">
-              {msg}
-            </p>
-          )}
-        </div>
+        <AlertDialogContent key={a.id} className="sm:max-w-lg">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Allow This Change?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {who} wants to run <span className="font-mono text-foreground">{a.tool}</span>. {a.description}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="flex flex-col gap-2">
+            <p className="text-xs text-muted-foreground">With these settings, exactly as {who} sent them:</p>
+            <pre className="max-h-56 overflow-auto rounded-xl border bg-muted/60 p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap break-all">{pretty(a.argsJson)}</pre>
+            {a.expert && (
+              <p className="flex items-center gap-2 text-xs text-muted-foreground">
+                <ShieldCheck className="size-4 shrink-0" /> An Expert change: Windows asks you to confirm after you allow it.
+              </p>
+            )}
+            {queue.length > 1 && <p className="text-xs text-muted-foreground">{queue.length - 1} more waiting after this one.</p>}
+            {msg && <p className="text-xs text-destructive">{msg}</p>}
+          </div>
+          <AlertDialogFooter>
+            <Button variant="outline" className="rounded-full" disabled={busy || !ready} onClick={() => answer(false)}>
+              Deny
+            </Button>
+            <Button className="rounded-full" disabled={busy || !ready} onClick={() => answer(true)}>
+              {busy ? "Waiting for permission…" : "Allow"}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
       )}
-    </DialogFrame>
+    </AlertDialog>
   )
 }

@@ -82,5 +82,5 @@ export const sampleTasks = (): Task[] => [
   { path: "\\MicrosoftEdgeUpdateTaskMachineCore", name: "MicrosoftEdgeUpdateTaskMachineCore", folder: "\\", microsoft: false, state: "Ready", enabled: true, lastRun: "11/16/2026 6:07:51 PM", lastResult: 0, nextRun: "11/16/2026 9:07:51 PM", author: "Microsoft Corporation" },
   { path: "\\MicrosoftEdgeUpdateTaskMachineUA", name: "MicrosoftEdgeUpdateTaskMachineUA", folder: "\\", microsoft: false, state: "Ready", enabled: true, lastRun: "11/16/2026 6:07:51 PM", lastResult: 0, nextRun: "11/16/2026 7:07:51 PM", author: "Microsoft Corporation" },
   { path: "\\AetherDashboard", name: "AetherDashboard", folder: "\\", microsoft: false, state: "Ready", enabled: true, lastRun: "11/16/2026 4:27:21 PM", lastResult: 0, nextRun: null, author: null },
-  { path: "\\Vendor\\Sync Tool", name: "Sync Tool", folder: "\\Vendor", microsoft: false, state: "Disabled", enabled: false, lastRun: "11/1/2026 1:00:00 PM", lastResult: -2147023840, nextRun: null, author: "HARRY_PC\\harry" },
+  { path: "\\Vendor\\Sync Tool", name: "Sync Tool", folder: "\\Vendor", microsoft: false, state: "Disabled", enabled: false, lastRun: "11/1/2026 1:00:00 PM", lastResult: -2147023840, nextRun: null, author: "DESKTOP-PC\\user" },
 ]

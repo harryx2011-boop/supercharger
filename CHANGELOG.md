@@ -1,6 +1,22 @@
 # Changelog
 
-All notable changes to Supercharger (called Supercharge until 2026-11-07). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Releases from 1.0.0 onward are on the GitHub Releases page. Versions before 1.0.0 were private development builds.
+All notable changes to Supercharger (called Supercharge until 2026-11-07). The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions are `MAJOR.MINOR.BUILD`: BUILD goes up by 1 with every release, and what a release contains is said here, not in the number. Releases from 1.0.0 onward are on the GitHub Releases page. Versions before 1.0.0 were private development builds.
+
+## [1.0.1] - 2026-12-21
+
+The interface from the 0.5.0 beta is back, on top of the 1.0.0 service.
+
+### Changed
+
+- The app uses the 0.5.0-beta.1 interface again: the tab bar, the Tweaks library with cards and a steps panel, the Customize and Task manager tabs, and the Geist fonts. The nine-place Ledger interface from 1.0.0 is removed.
+- The browser sign-in for Claude and ChatGPT is still marked unofficial.
+- Versions are `MAJOR.MINOR.BUILD` from this release on.
+
+### Kept from 1.0.0
+
+- The service, command-line tool, MCP server, tweak catalog and every fix to them.
+- The strict Content-Security-Policy, the Windows prompt for Expert changes and the service pipe locked to the installing user.
+- The move of old `Supercharge` data folders to `Supercharger` on first run, with the old data kept.
 
 ## [1.0.0] - 2026-12-15
 

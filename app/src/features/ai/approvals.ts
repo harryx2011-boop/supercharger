@@ -1,5 +1,5 @@
 // The agent approval queue (threat model R12): each request once, removed by id, and a new
-// request on screen is not clickable at once, so a double-click cannot allow one Harry never read.
+// request on screen is not clickable at once, so a double-click cannot allow one the user never read.
 import { expired, type Approval } from "./api"
 
 export const ARM_MS = 800

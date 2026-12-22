@@ -1,4 +1,4 @@
-// The open tab and the item to highlight as app-wide state: a screen sends Harry elsewhere (a
+// The open tab and the item to highlight as app-wide state: a screen sends the user elsewhere (a
 // health fix opens Tweaks), and a notification click or a second launch sends a `nav` event.
 import { useSyncExternalStore } from "react"
 import { isTauri } from "@tauri-apps/api/core"

@@ -33,8 +33,8 @@ describe("chat reducer", () => {
     expect(s.items[1]).toMatchObject({ state: "ask" })
     s = reduce(s, { type: "answered", callId: "a" })
     expect(s.items[1]).toMatchObject({ state: "running" })
-    s = run(s, ev({ kind: "tool_result", callId: "a", message: "Harry declined this." }))
-    expect(s.items[1]).toMatchObject({ state: "failed", message: "Harry declined this." })
+    s = run(s, ev({ kind: "tool_result", callId: "a", message: "the user declined this." }))
+    expect(s.items[1]).toMatchObject({ state: "failed", message: "the user declined this." })
   })
 
   it("an Expert tool waits on the Windows permission dialog", () => {

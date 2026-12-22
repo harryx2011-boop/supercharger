@@ -35,8 +35,8 @@ describe("review fixes", () => {
   const drive = (mount: string) => ({ mount, label: "", fs: "NTFS", totalBytes: 10, freeBytes: 10 })
 
   it("I4: offers only other drives as move targets, whatever form the mount takes", () => {
-    expect(otherDrives([drive("C:\\"), drive("D:\\")], "C:\Users\Harry\Documents").map((d) => d.mount)).toEqual(["D:\\"])
-    expect(otherDrives([drive("c:"), drive("E:")], "C:\Users\Harry\Videos").map((d) => d.mount)).toEqual(["E:"])
+    expect(otherDrives([drive("C:\\"), drive("D:\\")], "C:\\Users\\user\\Documents").map((d) => d.mount)).toEqual(["D:\\"])
+    expect(otherDrives([drive("c:"), drive("E:")], "C:\\Users\\user\\Videos").map((d) => d.mount)).toEqual(["E:"])
   })
 
   it("I6: reads the compress result from the last event, and says when it failed", () => {

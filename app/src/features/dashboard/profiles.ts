@@ -4,9 +4,6 @@ import { call } from "@/lib/api/call"
 import { hhmm } from "@/features/diagnose/diag"
 import type { LevelId } from "./levels"
 
-/** The switch behind `pauseCleaner`: it only stops the one Optimize run a Surge profile starts. */
-export const SKIP_OPTIMIZE_LABEL = "Skips the Optimize run when it turns on"
-
 export type Profile = { id: string; name: string; level: LevelId; pauseCleaner: boolean; recorder: "normal" | "sensitive"; games: boolean; triggers: string[] }
 export type Profiles = {
   enabled: boolean
@@ -46,7 +43,7 @@ export function profileChanges(before: Profiles, after: Profiles) {
     const b = before.profiles.find((x) => x.id === p.id)
     if (!b) continue
     if (b.level !== p.level) out.push(`${p.name} sets ${LEVEL_NAME[p.level]} instead of ${LEVEL_NAME[b.level]}`)
-    if (b.pauseCleaner !== p.pauseCleaner) out.push(`${p.name} ${p.pauseCleaner ? "skips" : "no longer skips"} the Optimize run when it turns on`)
+    if (b.pauseCleaner !== p.pauseCleaner) out.push(`${p.name} ${p.pauseCleaner ? "pauses" : "no longer pauses"} the memory cleaner`)
     if (b.recorder !== p.recorder) out.push(`${p.name} records stutters ${p.recorder === "sensitive" ? "more eagerly" : "as usual"}`)
     if (b.games !== p.games) out.push(`${p.name} ${p.games ? "turns on" : "no longer turns on"} for games`)
     if (b.triggers.join("\n") !== p.triggers.join("\n")) out.push(`${p.name} turns on for ${p.triggers.length ? p.triggers.join(", ") : "no apps by name"}`)

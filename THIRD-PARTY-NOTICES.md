@@ -18,10 +18,10 @@ Some tweak facts, catalog structure and app workflows follow optimizerDuck (http
 - Supercharger uses facts and behavior as a reference only. No optimizerDuck source code, artwork or other copyrighted material is included in this repository.
 - Catalog entries that use optimizerDuck facts say so in their `credit` field.
 
-## Fonts (`app/src/assets/fonts/`)
+## Fonts (npm packages `@fontsource-variable/geist` and `@fontsource-variable/geist-mono`)
 
-- **Archivo**: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo). Licensed under the SIL Open Font License, Version 1.1. License text: `Archivo-OFL.txt`.
-- **Azeret Mono**: Copyright 2021 The Azeret Project Authors (https://github.com/displaay/azeret). Licensed under the SIL Open Font License, Version 1.1. License text: `AzeretMono-OFL.txt`.
+- **Geist**: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font). Licensed under the SIL Open Font License, Version 1.1. License text: `docs/licenses/geist-OFL.txt`.
+- **Geist Mono**: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git) GeistMono-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font.git). Licensed under the SIL Open Font License, Version 1.1. License text: `docs/licenses/geist-mono-OFL.txt`.
 
 The fonts are bundled with the app. Nothing is loaded from the network.
 

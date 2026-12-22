@@ -57,7 +57,7 @@ export function usageLine(p: Provider | undefined) {
 
 export const sampleStatus = (): Status => ({
   providers: [
-    { id: "claude", signedIn: true, email: "harry@example.com", plan: "max", via: "subscription", usage: { fiveHourPct: 18, weekPct: 6, observedT: Date.now() / 1000 } },
+    { id: "claude", signedIn: true, email: "user@example.com", plan: "max", via: "subscription", usage: { fiveHourPct: 18, weekPct: 6, observedT: Date.now() / 1000 } },
     { id: "chatgpt", signedIn: false, via: null },
   ],
 })
@@ -71,9 +71,9 @@ export const sampleModels = (): Model[] => [
 export const sampleLevels = (): Levels => ({ levels: [{ area: "memory", level: "clean" }, { area: "storage", level: "clean" }], service: true })
 
 export const sampleAgents = (): AgentSetup[] => [
-  { client: "claude_code", found: true, configured: true, configPath: "C:\\Users\\harry\\.claude.json" },
-  { client: "codex", found: true, configured: false, configPath: "C:\\Users\\harry\\.codex\\config.toml" },
-  { client: "gemini", found: false, configured: false, configPath: "C:\\Users\\harry\\.gemini\\settings.json" },
+  { client: "claude_code", found: true, configured: true, configPath: "C:\\Users\\user\\.claude.json" },
+  { client: "codex", found: true, configured: false, configPath: "C:\\Users\\user\\.codex\\config.toml" },
+  { client: "gemini", found: false, configured: false, configPath: "C:\\Users\\user\\.gemini\\settings.json" },
 ]
 
 /** A browser-only answer to "why is my PC slow?", played as events. */

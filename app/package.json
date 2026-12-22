@@ -1,7 +1,7 @@
 {
   "name": "supercharge-app",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Supercharger desktop app",
   "license": "Apache-2.0",
   "repository": {
@@ -17,6 +17,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-opener": "^2",

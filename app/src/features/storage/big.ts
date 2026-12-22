@@ -31,8 +31,8 @@ export const bigMoveBack = (id: string, on: (p: MoveProgress) => void, total = 4
 
 export const sampleBig = (): BigFolder[] => [
   { id: "steam-c", kind: "steam", name: "Steam library", path: "C:\\Program Files (x86)\\Steam\\steamapps", bytes: 412 * GB, how: "setting", running: false },
-  { id: "ollama", kind: "ollama", name: "Ollama models", path: "D:\\Supercharger moves\\Ollama models", bytes: 61 * GB, how: "setting", running: false, movedFrom: "C:\\Users\\Harry\\.ollama\\models" },
-  { id: "hf", kind: "hf", name: "Hugging Face cache", path: "C:\\Users\\Harry\\.cache\\huggingface", bytes: 38 * GB, how: "setting", running: false },
-  { id: "lmstudio", kind: "lmstudio", name: "LM Studio models", path: "C:\\Users\\Harry\\.lmstudio\\models", bytes: 22 * GB, how: "junction", running: false },
+  { id: "ollama", kind: "ollama", name: "Ollama models", path: "D:\\Supercharger moves\\Ollama models", bytes: 61 * GB, how: "setting", running: false, movedFrom: "C:\\Users\\user\\.ollama\\models" },
+  { id: "hf", kind: "hf", name: "Hugging Face cache", path: "C:\\Users\\user\\.cache\\huggingface", bytes: 38 * GB, how: "setting", running: false },
+  { id: "lmstudio", kind: "lmstudio", name: "LM Studio models", path: "C:\\Users\\user\\.lmstudio\\models", bytes: 22 * GB, how: "junction", running: false },
   { id: "epic", kind: "epic", name: "Fortnite", path: "C:\\Program Files\\Epic Games\\Fortnite", bytes: 96 * GB, how: "setting", running: true },
 ]

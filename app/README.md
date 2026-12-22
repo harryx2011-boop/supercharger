@@ -20,13 +20,12 @@ Run from this folder.
 
 ## UI layout (`src/`)
 
-- `places/`: the nine places the rail opens. `registry.ts` lists them and maps the old 13 tab ids to a place and section. Each place has a `Place.tsx`.
-- `shell/`: the rail, the place header and the host that loads a place.
-- `ui/`: the Ledger parts (Row, Switch, ApplyBar, TabsWithCount, RunStages and others) that the places share.
+- `app/`: the frame around the screens.
+- `features/`: one folder per area (dashboard, tweaks, memory, storage and so on) with its screen, data calls and tests.
 - `lib/`: data hooks and helpers. `lib/api/call.ts` is the one way the UI calls Rust, with sample data in a browser.
-- `features/`: logic and screens per area.
 - `components/`: shared pieces (brand bolt, dial, charts, shadcn `ui/`).
-- `assets/fonts/`: Archivo and Azeret Mono, each with its license file.
+
+The fonts are Geist and Geist Mono, from npm.
 
 `src-tauri/src/` holds the commands the UI calls. It talks to the elevated service through the named pipe and does unelevated reads itself. `src-tauri/tauri.conf.json` sets the window (1320 by 860, minimum 960 by 640), the NSIS installer and the three bundled binaries.
 

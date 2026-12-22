@@ -27,7 +27,7 @@ function subscribe(f: () => void) {
 }
 
 export const chatStore = {
-  /** The provider Harry picked; the conversation belongs to it, so it survives a remount too. */
+  /** The provider the user picked; the conversation belongs to it, so it survives a remount too. */
   provider: null as ProviderId | null,
   get: () => state,
   dispatch,

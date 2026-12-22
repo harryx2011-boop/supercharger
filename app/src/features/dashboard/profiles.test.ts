@@ -4,7 +4,7 @@ const tauri = { calls: [] as [string, Record<string, unknown>][] }
 vi.mock("@tauri-apps/api/core", () => ({ isTauri: () => true, invoke: async (n: string, a: Record<string, unknown>) => (tauri.calls.push([n, a]), { ok: true }) }))
 vi.mock("@tauri-apps/api/event", () => ({ listen: async () => () => {} }))
 
-const { SKIP_OPTIMIZE_LABEL, activeLine, backLabel, parseTriggers, profileChanges, sampleProfiles, saveProfiles } = await import("./profiles")
+const { activeLine, backLabel, parseTriggers, profileChanges, sampleProfiles, saveProfiles } = await import("./profiles")
 
 describe("profiles sheet", () => {
   it("U8: undo names the dial level the switch replaced (previous is a level, not a profile id)", () => {
@@ -33,16 +33,6 @@ describe("profiles sheet", () => {
     expect(lines).toContain("Profiles stop switching on their own")
     expect(lines.some((l) => l.startsWith("Gaming") && l.includes("Surge"))).toBe(true)
     expect(profileChanges(p, p)).toEqual([])
-  })
-
-  it("U8: the cleaner switch says what it does, the one Optimize run when a Surge profile turns on", () => {
-    expect(SKIP_OPTIMIZE_LABEL).toBe("Skips the Optimize run when it turns on")
-    const p = sampleProfiles()
-    const gaming = p.profiles.find((x) => x.id === "gaming")!
-    const flip = (on: boolean) => ({ ...p, profiles: p.profiles.map((x) => (x.id === "gaming" ? { ...x, pauseCleaner: on } : x)) })
-    expect(gaming.pauseCleaner).toBe(true)
-    expect(profileChanges(p, flip(false))).toEqual(["Gaming no longer skips the Optimize run when it turns on"])
-    expect(profileChanges(flip(false), p)).toEqual(["Gaming skips the Optimize run when it turns on"])
   })
 
   it("U8: trigger apps are typed as a list of program names", () => {
