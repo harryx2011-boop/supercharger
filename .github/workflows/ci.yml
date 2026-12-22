@@ -48,6 +48,14 @@ jobs:
         with:
           components: clippy
 
+      # The Tauri build script needs the bundled programs and the built UI to exist.
+      # Empty stand-ins are enough to lint and compile; the release workflow builds the real ones.
+      - name: Stand-ins for bundled files
+        shell: bash
+        run: |
+          mkdir -p target/release app/dist
+          touch target/release/supercharge-{service,cli,mcp}.exe app/dist/index.html
+
       - name: Lint
         run: cargo clippy --workspace --all-targets -- -D warnings
 
